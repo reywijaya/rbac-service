@@ -1,0 +1,31 @@
+{
+  "name": "rbac-service",
+  "version": "1.0.0",
+  "description": "Centralized RBAC User Service & Authorization Engine built with Bun, ElysiaJS, Prisma, and PostgreSQL",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "build": "bun build src/index.ts --outdir dist --target bun",
+    "test": "bun test",
+    "prisma:generate": "bunx prisma generate",
+    "prisma:migrate": "bunx prisma migrate deploy",
+    "prisma:migrate:dev": "bunx prisma migrate dev",
+    "prisma:seed": "bun prisma/seed.ts"
+  },
+  "dependencies": {
+    "@elysiajs/cors": "^1.2.0",
+    "@elysiajs/swagger": "^1.2.0",
+    "@prisma/client": "^6.3.1",
+    "elysia": "^1.2.10",
+    "jose": "^5.9.6"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.0",
+    "prisma": "^6.3.1",
+    "typescript": "^5.7.3"
+  },
+  "prisma": {
+    "seed": "bun prisma/seed.ts"
+  }
+}
